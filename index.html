@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Friend in Agra – Honest Local Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Mukta:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --saffron: #E8651A;
+      --gold: #C9912B;
+      --cream: #FAF4E8;
+      --deep: #1A0F00;
+      --marble: #F5F0E8;
+      --muted: #7A6A55;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    button { font-family: 'Mukta', sans-serif; cursor: pointer; border: none; }
+    body { font-family: 'Mukta', sans-serif; background: var(--cream); color: var(--deep); overflow-x: hidden; }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(170deg, rgba(10,30,10,0.75) 0%, rgba(180,130,20,0.45) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Ranakpur_Jain_Temple_%28Chaumukha_Mandir%29.jpg/1280px-Ranakpur_Jain_Temple_%28Chaumukha_Mandir%29.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem 1.5rem; position: relative;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--cream)); pointer-events: none;
+    }
+    .badge {
+      display: inline-block; background: var(--saffron); color: #fff; font-size: 0.78rem;
+      letter-spacing: 0.18em; text-transform: uppercase; padding: 0.4rem 1.2rem;
+      border-radius: 50px; margin-bottom: 1.4rem; animation: fadeDown 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 7vw, 5rem);
+      color: #fff; line-height: 1.15; max-width: 780px; animation: fadeDown 0.9s 0.1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: #FFD98A; }
+    .hero p.sub {
+      margin-top: 1.2rem; font-size: 1.15rem; color: rgba(255,255,255,0.88);
+      max-width: 540px; font-weight: 300; animation: fadeDown 1s 0.2s ease both;
+    }
+    .cta-row {
+      margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center; animation: fadeDown 1s 0.35s ease both;
+    }
+    .btn-primary {
+      background: var(--saffron); color: #fff; padding: 0.85rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 600; text-decoration: none;
+      transition: background 0.25s, transform 0.2s; box-shadow: 0 6px 24px rgba(232,101,26,0.4);
+    }
+    .btn-primary:hover { background: #c9531a; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: #fff; padding: 0.85rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 600; text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.65); transition: border-color 0.25s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: #fff; transform: translateY(-2px); }
+
+    .trust-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 3rem;
+      padding: 2.5rem 1.5rem; background: var(--deep); color: rgba(255,255,255,0.75); font-size: 0.9rem;
+    }
+    .trust-bar span { display: flex; align-items: center; gap: 0.5rem; }
+    .trust-bar .icon { font-size: 1.3rem; }
+
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--saffron); font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.25; margin-bottom: 1rem;
+    }
+    .section-body { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 660px; }
+
+    .services { background: var(--marble); }
+    .cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .card {
+      background: #fff; border-radius: 16px; padding: 1.8rem 1.5rem;
+      box-shadow: 0 2px 16px rgba(26,15,0,0.07); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(26,15,0,0.12); }
+    .card .card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+
+    .price-box {
+      margin-top: 3rem; background: var(--saffron); color: #fff; border-radius: 20px;
+      padding: 2.5rem 2rem; display: flex; flex-wrap: wrap; align-items: center;
+      gap: 1.5rem; justify-content: space-between;
+    }
+    .price-box .amount { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; }
+    .price-box .amount span { font-size: 1.2rem; font-weight: 300; }
+    .price-box p { font-size: 0.97rem; opacity: 0.9; max-width: 360px; line-height: 1.7; }
+    .price-box .btn-white, button.btn-white {
+      background: #fff; color: var(--saffron); padding: 0.8rem 1.8rem; border-radius: 50px;
+      font-weight: 700; text-decoration: none; white-space: nowrap; transition: opacity 0.2s;
+    }
+    .price-box .btn-white:hover { opacity: 0.88; }
+
+    .timing { background: var(--cream); }
+    .time-chip {
+      display: inline-flex; align-items: center; gap: 0.6rem; background: #fff;
+      border: 2px solid var(--gold); border-radius: 50px; padding: 0.6rem 1.4rem;
+      font-size: 1rem; font-weight: 600; color: var(--deep); margin-top: 1.5rem;
+    }
+    .time-chip .dot {
+      width: 10px; height: 10px; background: #22c55e; border-radius: 50%; animation: pulse 1.5s infinite;
+    }
+
+    .contact { background: var(--deep); color: #fff; }
+    .contact .section-title { color: #fff; }
+    .contact .section-body { color: rgba(255,255,255,0.65); }
+
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 0.8rem; background: #25D366;
+      color: #fff; font-size: 1.15rem; font-weight: 700; padding: 1rem 2.4rem;
+      border-radius: 50px; text-decoration: none; margin-top: 2rem;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.35); transition: background 0.2s, transform 0.2s;
+    }
+    .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-3px); }
+    .wa-note { margin-top: 1.1rem; font-size: 0.9rem; color: rgba(255,255,255,0.45); }
+
+    footer {
+      text-align: center; padding: 1.8rem 1.5rem; background: #110900;
+      color: rgba(255,255,255,0.35); font-size: 0.85rem;
+    }
+    footer a { color: var(--saffron); text-decoration: none; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+    @media (max-width: 600px) {
+      .price-box { flex-direction: column; text-align: center; }
+      .price-box p { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="badge">🇮🇳 Agra, Uttar Pradesh</span>
+  <h1>Came to explore <em>Agra?</em><br>I'll help you — as a friend.</h1>
+  <p class="sub">No goons, no scams, no pressure. Just an honest local who loves his city and wants you to love it too.</p>
+  <div class="cta-row">
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="btn-primary">📞 Let me know you're here</button>
+    <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="btn-outline">What I can do for you</button>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span><span class="icon">🛡️</span> Safe &amp; Scam-free</span>
+  <span><span class="icon">🗣️</span> Hindi &amp; English</span>
+  <span><span class="icon">💰</span> Only ₹500 / day</span>
+  <span><span class="icon">🕛</span> Available 12 AM – 1 PM IST</span>
+  <span><span class="icon">❤️</span> Born &amp; raised in Agra</span>
+</div>
+
+<section class="services" id="services">
+  <div class="container">
+    <p class="section-label">What I help with</p>
+    <h2 class="section-title">Everything you need in Agra</h2>
+    <p class="section-body">From the moment you arrive to the moment you leave — I'm one call away. No hidden charges, no commissions from shops.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon">🚗</div><h3>Transport</h3><p>Airport / railway pickup advice, trusted auto &amp; cab contacts, e-rickshaw tips inside the Taj zone.</p></div>
+      <div class="card"><div class="card-icon">🏨</div><h3>Hotels</h3><p>Budget to mid-range options near the monuments — honest recommendations, no kickbacks.</p></div>
+      <div class="card"><div class="card-icon">🕌</div><h3>Sightseeing</h3><p>Taj Mahal, Agra Fort, Fatehpur Sikri, Mehtab Bagh — best times, ticket queues, hidden spots.</p></div>
+      <div class="card"><div class="card-icon">🍛</div><h3>Food</h3><p>Local dhabas, Mughlai cuisine, street chaat, the famous Agra petha — I'll take you to the real ones.</p></div>
+      <div class="card"><div class="card-icon">🛒</div><h3>Shopping</h3><p>Marble inlay, leather goods, carpets — I'll tell you fair prices so you don't get overcharged.</p></div>
+      <div class="card"><div class="card-icon">🆘</div><h3>Safety &amp; Help</h3><p>If touts or taxis give you trouble, just call. I know Agra and I'll sort it out for you.</p></div>
+    </div>
+    <div class="price-box">
+      <div><div class="amount">₹500 <span>/ full day</span></div></div>
+      <p>That's it. One flat fee for the whole day — no extra charges for calls, no shop commissions, no surprises.</p>
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="btn-white">I'm interested →</button>
+    </div>
+  </div>
+</section>
+
+<section class="timing" id="timing">
+  <div class="container">
+    <p class="section-label">Availability</p>
+    <h2 class="section-title">When can you reach me?</h2>
+    <p class="section-body">I have a remote job, so I'm only available during these hours. But within that window, I am fully free to help you plan and explore Agra safely.</p>
+    <div class="time-chip">
+      <span class="dot"></span>
+      Available: <strong>12:00 AM – 1:00 PM IST</strong> every day
+    </div>
+    <p class="section-body" style="margin-top:1.2rem; font-size:0.93rem;">
+      💡 Tip: Send me a message before you arrive so I can be ready when you land or reach the station.
+    </p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label">Reach out</p>
+    <h2 class="section-title">Let me know you're here 👋</h2>
+    <p class="section-body">
+      Just send me a WhatsApp message and I'll get back to you within my available hours. No fuss — we'll sort everything out together. Don't worry, it'll be a great trip!
+    </p>
+    <a class="whatsapp-btn" href="https://wa.me/918534962686" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" fill="#fff">
+        <path d="M16 0C7.164 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.773L0 32l8.437-2.01A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.771-1.854l-.485-.287-5.01 1.194 1.243-4.876-.316-.5A13.239 13.239 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.874c-.398-.199-2.355-1.162-2.72-1.294-.364-.133-.629-.199-.894.199-.265.398-1.028 1.294-1.26 1.56-.232.265-.464.298-.862.1-.398-.199-1.68-.619-3.2-1.973-1.182-1.054-1.98-2.356-2.212-2.754-.232-.398-.025-.614.174-.812.179-.178.398-.464.597-.696.199-.232.265-.398.398-.663.133-.265.066-.497-.033-.696-.1-.199-.894-2.155-1.225-2.95-.323-.774-.65-.669-.894-.681l-.762-.013c-.265 0-.696.1-1.06.497-.364.398-1.392 1.36-1.392 3.316 0 1.957 1.425 3.848 1.624 4.113.199.265 2.804 4.282 6.793 5.997.95.41 1.692.655 2.27.838.953.303 1.822.26 2.508.158.765-.114 2.355-.963 2.687-1.893.332-.93.332-1.727.232-1.893-.099-.166-.364-.265-.762-.464z"/>
+      </svg>
+      WhatsApp: +91 85349 62686
+    </a>
+    <p class="wa-note">Tap the button above — it opens WhatsApp directly. Just say "I'm in Agra!" and we'll take it from there. 🙂</p>
+  </div>
+</section>
+
+<footer>
+  <p>Made with ❤️ for every traveller who visits <strong style="color:#FFD98A">Agra</strong> &nbsp;|&nbsp; <span style="color:var(--saffron)">WhatsApp me</span></p>
+  <p style="margin-top:0.4rem">© 2025 · Your honest local guide in the city of the Taj</p>
+</footer>
+
+</body>
+</html>
